@@ -64,15 +64,6 @@ const CONFIG = {
     landmark: "Repère : Côté marché de Lafiabougou"
   },
 
-  // Contact et confirmation (RSVP)
-  whatsapp: {
-    phoneNumber: "+22391063883",
-    displayNumber: "+223 91 06 38 83",
-    message: "Bonjour, je confirme ma présence au mariage d'Abdoul Aziz & Kadidiata."
-  },
-  // Date limite pour répondre (Optionnel : laissez vide "" pour masquer)
-  rsvpDeadline: "",
-
   // Hashtag du mariage (Optionnel : laissez vide "" pour masquer)
   hashtag: "#AzizEtKadidiata2026",
 
@@ -161,7 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initProgramList();
   initDressCodePalette();
   initLocationAndFamilies();
-  initRSVPLinks();
   initScrollAnimations();
   initModernEffects();
 });
@@ -207,17 +197,6 @@ function initDOMContent() {
       hashtagLink.href = `https://www.instagram.com/explore/tags/${encodeURIComponent(CONFIG.hashtag.replace('#', ''))}/`;
     } else {
       hashtagWrapper.style.display = "none";
-    }
-  }
-
-  // Date limite RSVP
-  const rsvpDeadlineContainer = document.getElementById("rsvpDeadlineContainer");
-  const rsvpDeadlineText = document.getElementById("rsvpDeadlineText");
-  if (rsvpDeadlineContainer && rsvpDeadlineText) {
-    if (CONFIG.rsvpDeadline && CONFIG.rsvpDeadline.trim() !== "") {
-      rsvpDeadlineText.textContent = CONFIG.rsvpDeadline;
-    } else {
-      rsvpDeadlineContainer.style.display = "none";
     }
   }
 }
@@ -613,35 +592,6 @@ function initDressCodePalette() {
 
 
 // ==============================================================================
-// 11. CONFIRMATION DE PRÉSENCE (WHATSAPP ET APPEL TÉLÉPHONIQUE)
-// ==============================================================================
-function initRSVPLinks() {
-  const whatsappBtn = document.getElementById("whatsappButton");
-  const callBtn = document.getElementById("callButton");
-  const callLabel = document.getElementById("callButtonLabel");
-
-  if (!CONFIG.whatsapp) return;
-
-  const rawPhone = CONFIG.whatsapp.phoneNumber.replace(/[^\d+]/g, "");
-  const cleanPhoneForWa = rawPhone.replace("+", "");
-
-  // Lien WhatsApp officiel avec message pré-rempli
-  if (whatsappBtn) {
-    const encodedMsg = encodeURIComponent(CONFIG.whatsapp.message);
-    whatsappBtn.href = `https://wa.me/${cleanPhoneForWa}?text=${encodedMsg}`;
-  }
-
-  // Bouton Appel direct
-  if (callBtn) {
-    callBtn.href = `tel:${rawPhone}`;
-    if (callLabel && CONFIG.whatsapp.displayNumber) {
-      callLabel.textContent = `Appeler (${CONFIG.whatsapp.displayNumber})`;
-    }
-  }
-}
-
-
-// ==============================================================================
 // 12. ANIMATIONS AU DÉFILEMENT (SCROLL REVEAL & ACCESSIBILITÉ)
 // ==============================================================================
 function initScrollAnimations() {
@@ -799,7 +749,7 @@ function initGoldDust(host, count) {
 /** Légère inclinaison 3D des cartes au survol (ordinateur) */
 function initTiltCards() {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const cards = document.querySelectorAll(".gallery-card, .program-card, .family-card, .afterparty-card, .dresscode-card, .rsvp-card, .location-card");
+  const cards = document.querySelectorAll(".gallery-card, .program-card, .family-card, .afterparty-card, .dresscode-card, .location-card");
   cards.forEach((card) => {
     card.classList.add("tilt-card");
     card.addEventListener("pointermove", (e) => {
