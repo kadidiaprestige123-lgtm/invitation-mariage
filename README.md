@@ -29,13 +29,20 @@ invitation-mariage-aziz-kadidiata/
 ├── script.js        # Objet CONFIG, compte à rebours & interactions
 ├── .gitignore       # Fichiers exclus du dépôt Git
 ├── README.md        # Documentation du projet
-└── photos/          # Dossier des photos optimisées
-    ├── couple.jpg   # Photo officielle des mariés (médaillon)
-    ├── photo-2.jpg  # Photo galerie 1
-    ├── photo-3.jpg  # Photo galerie 2
-    ├── photo-4.jpg  # Photo galerie 3
-    ├── photo-5.jpg  # Photo galerie 4
-    └── photo-6.jpg  # Photo galerie 5
+└── photos/                 # Dossier des photos optimisées
+    ├── couple.jpg            # Photo des mariés (médaillon + aperçu WhatsApp)
+    ├── mariage-blanc.jpg     # Galerie
+    ├── tendresse.jpg
+    ├── tradition-couple.jpg
+    ├── elegance.jpg
+    ├── regards.jpg
+    ├── alliance.jpg
+    ├── couple-studio.jpg
+    ├── mariee-blanc.jpg
+    ├── mariee-tradition.jpg
+    ├── mariee-panier.jpg
+    ├── marie-blanc.jpg
+    └── marie-tradition.jpg
 ```
 
 ---
@@ -69,11 +76,10 @@ const CONFIG = {
 
 ## 🚀 Déploiement sur Vercel via GitHub
 
-1. Créez un dépôt vide sur [GitHub](https://github.com/new) nommé `invitation-mariage` (sans cocher README, .gitignore ni licence).
+1. Le dépôt GitHub distant est configuré sur :
+   `https://github.com/kadidiaprestige123-lgtm/invitation-mariage.git`
 2. Poussez votre code local vers GitHub :
    ```bash
-   git remote add origin https://github.com/VOTRE_PSEUDO/invitation-mariage.git
-   git branch -M main
    git push -u origin main
    ```
 3. Connectez-vous sur [Vercel](https://vercel.com) et cliquez sur **Add New...** > **Project**.

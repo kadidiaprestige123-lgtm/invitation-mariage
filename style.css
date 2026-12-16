@@ -1703,6 +1703,102 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   SECTION : AFTER PARTY (carte noire et or)
+   -------------------------------------------------------------------------- */
+.afterparty-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, #1C140E 0%, #0E0A07 100%);
+  border: 1.5px solid var(--color-gold-base);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.4rem;
+  box-shadow: var(--shadow-deep);
+  color: #F5EFE6;
+  text-align: center;
+}
+
+.afterparty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+.afterparty-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.4rem 0.2rem;
+  border-left: 1px solid rgba(201, 162, 39, 0.4);
+}
+
+.afterparty-item:first-child { border-left: none; }
+
+.afterparty-label {
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+}
+
+.afterparty-value {
+  font-family: var(--font-title);
+  font-size: clamp(0.95rem, 3.4vw, 1.25rem);
+  font-weight: 700;
+  color: #FFFDF9;
+  line-height: 1.25;
+}
+
+.afterparty-dresscode {
+  display: inline-block;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1C140E;
+  background: var(--color-gold-gradient);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.afterparty-note {
+  font-size: 0.9rem;
+  color: #E9DFD0;
+  margin-bottom: 0.3rem;
+}
+
+.afterparty-single {
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin-bottom: 1.4rem;
+}
+
+.btn-afterparty-maps {
+  display: inline-block;
+  border: 1.5px solid var(--color-gold-base);
+  color: #FFFDF9;
+  border-radius: var(--radius-full);
+  padding: 0.75rem 1.4rem;
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: var(--transition-fast);
+}
+
+.btn-afterparty-maps:hover {
+  background: var(--color-gold-gradient);
+  color: #1C140E;
+}
+
+/* --------------------------------------------------------------------------
    14. ANIMATIONS & REVEAL AU DÉFILEMENT
    -------------------------------------------------------------------------- */
 .reveal-item {
