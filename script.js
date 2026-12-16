@@ -163,6 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initLocationAndFamilies();
   initRSVPLinks();
   initScrollAnimations();
+  initModernEffects();
 });
 
 /**
@@ -239,6 +240,7 @@ function initEnvelopeInteraction() {
     if (envelopeContainer) {
       envelopeContainer.classList.add("opening");
     }
+    launchGoldBurst();
 
     // Temporisation fluide pour laisser l'animation 3D du rabat et de la lettre se jouer
     setTimeout(() => {
@@ -327,10 +329,19 @@ function initCountdown() {
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    daysEl.textContent = days < 10 ? `0${days}` : days;
-    hoursEl.textContent = hours < 10 ? `0${hours}` : hours;
-    minutesEl.textContent = minutes < 10 ? `0${minutes}` : minutes;
-    secondsEl.textContent = seconds < 10 ? `0${seconds}` : seconds;
+    setDigit(daysEl, days < 10 ? `0${days}` : `${days}`);
+    setDigit(hoursEl, hours < 10 ? `0${hours}` : `${hours}`);
+    setDigit(minutesEl, minutes < 10 ? `0${minutes}` : `${minutes}`);
+    setDigit(secondsEl, seconds < 10 ? `0${seconds}` : `${seconds}`);
+  }
+
+  // Met à jour un chiffre et déclenche l'animation de bascule s'il change
+  function setDigit(el, value) {
+    if (el.textContent === value) return;
+    el.textContent = value;
+    el.classList.remove("tick");
+    void el.offsetWidth;
+    el.classList.add("tick");
   }
 
   updateCountdown();
@@ -674,4 +685,159 @@ function initScrollAnimations() {
   document.querySelectorAll(".reveal-item").forEach((el) => {
     observer.observe(el);
   });
+}
+
+
+// ==============================================================================
+// 13. EFFETS MODERNES : poussière d'or, progression, 3D, confettis dorés
+// ==============================================================================
+const MOTION_OK = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function initModernEffects() {
+  if (!MOTION_OK) return;
+  initScrollProgress();
+  initGoldDust(document.body, 38);
+  const envelopeScreen = document.getElementById("envelope-screen");
+  if (envelopeScreen) initGoldDust(envelopeScreen, 26);
+  initTiltCards();
+}
+
+/** Barre dorée indiquant la progression de lecture */
+function initScrollProgress() {
+  const bar = document.createElement("div");
+  bar.className = "scroll-progress";
+  bar.setAttribute("aria-hidden", "true");
+  document.body.appendChild(bar);
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+}
+
+/** Particules dorées qui flottent doucement (canvas léger, en pause hors écran) */
+function initGoldDust(host, count) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "gold-dust-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  host.insertBefore(canvas, host.firstChild);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const isSmall = window.innerWidth < 600;
+  const total = isSmall ? Math.round(count * 0.6) : count;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let w = 0, h = 0, particles = [], running = true, rafId = null;
+
+  function resize() {
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function makeParticle(randomY) {
+    return {
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : h + 10,
+      r: 0.8 + Math.random() * 2.2,
+      vy: 0.15 + Math.random() * 0.45,
+      vx: (Math.random() - 0.5) * 0.25,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.01 + Math.random() * 0.02,
+      hue: Math.random() < 0.5 ? "201,162,39" : "232,207,124"
+    };
+  }
+
+  resize();
+  for (let i = 0; i < total; i++) particles.push(makeParticle(true));
+  window.addEventListener("resize", resize);
+
+  function frame() {
+    if (!running) return;
+    ctx.clearRect(0, 0, w, h);
+    for (const p of particles) {
+      p.phase += p.speed;
+      p.y -= p.vy;
+      p.x += p.vx + Math.sin(p.phase) * 0.3;
+      if (p.y < -10 || p.x < -10 || p.x > w + 10) Object.assign(p, makeParticle(false));
+      const alpha = 0.25 + (Math.sin(p.phase * 2) + 1) * 0.3;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${p.hue},${alpha.toFixed(2)})`;
+      ctx.shadowColor = `rgba(${p.hue},0.8)`;
+      ctx.shadowBlur = p.r * 4;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function setRunning(on) {
+    if (on === running) return;
+    running = on;
+    if (on) rafId = requestAnimationFrame(frame);
+    else if (rafId) cancelAnimationFrame(rafId);
+  }
+
+  document.addEventListener("visibilitychange", () => setRunning(!document.hidden && isHostVisible()));
+  function isHostVisible() {
+    return !(host.id === "envelope-screen" && host.classList.contains("is-opened"));
+  }
+  // Arrête la poussière de l'enveloppe une fois celle-ci ouverte
+  if (host.id === "envelope-screen") {
+    new MutationObserver(() => setRunning(!document.hidden && isHostVisible()))
+      .observe(host, { attributes: true, attributeFilter: ["class"] });
+  }
+  running = false;
+  setRunning(isHostVisible());
+}
+
+/** Légère inclinaison 3D des cartes au survol (ordinateur) */
+function initTiltCards() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const cards = document.querySelectorAll(".gallery-card, .program-card, .family-card, .afterparty-card, .dresscode-card, .rsvp-card, .location-card");
+  cards.forEach((card) => {
+    card.classList.add("tilt-card");
+    card.addEventListener("pointermove", (e) => {
+      if (!card.classList.contains("is-revealed") && card.classList.contains("reveal-item")) return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      const strength = rect.width > 400 ? 4 : 8;
+      card.classList.add("is-tilting");
+      card.style.transform = `perspective(900px) rotateX(${(-py * strength).toFixed(2)}deg) rotateY(${(px * strength).toFixed(2)}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("is-tilting");
+      card.style.transform = "";
+    });
+  });
+}
+
+/** Éclat de confettis dorés quand l'enveloppe s'ouvre */
+function launchGoldBurst() {
+  if (!MOTION_OK) return;
+  const layer = document.createElement("div");
+  layer.className = "gold-burst";
+  layer.setAttribute("aria-hidden", "true");
+  const colors = ["#C9A227", "#E8CF7C", "#F7E4A6", "#987615", "#FFFFFF"];
+  const n = window.innerWidth < 600 ? 50 : 80;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement("span");
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 120 + Math.random() * Math.max(window.innerWidth, window.innerHeight) * 0.55;
+    s.style.setProperty("--x", `${Math.cos(angle) * dist}px`);
+    s.style.setProperty("--y", `${Math.sin(angle) * dist + 80}px`);
+    s.style.setProperty("--r", `${Math.round(Math.random() * 720 - 360)}deg`);
+    s.style.setProperty("--s", `${6 + Math.random() * 8}px`);
+    s.style.setProperty("--d", `${1.2 + Math.random() * 1}s`);
+    s.style.setProperty("--c", colors[i % colors.length]);
+    layer.appendChild(s);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 2600);
 }

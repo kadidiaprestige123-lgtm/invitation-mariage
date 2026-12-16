@@ -1854,3 +1854,281 @@ button {
     transform: none !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   16. ANIMATIONS MODERNES (scintillement doré, particules, profondeur)
+   Légères pour mobile, désactivées si prefers-reduced-motion
+   -------------------------------------------------------------------------- */
+
+/* Barre de progression dorée en haut de l'écran */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #987615, #E8CF7C, #C9A227, #F7E4A6);
+  box-shadow: 0 0 10px rgba(201, 162, 39, 0.6);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Poussière d'or flottante (canvas plein écran, derrière le contenu) */
+.gold-dust-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.7;
+}
+
+.envelope-overlay .gold-dust-canvas {
+  z-index: 1;
+  opacity: 1;
+}
+
+/* Reflet doré qui balaie les prénoms */
+.groom-name, .bride-name {
+  background: linear-gradient(100deg,
+    var(--color-brown-title) 0%, var(--color-brown-title) 38%,
+    #C9A227 46%, #F7E4A6 50%, #C9A227 54%,
+    var(--color-brown-title) 62%, var(--color-brown-title) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 1px 1px rgba(201, 162, 39, 0.25));
+  animation: goldSheen 6s ease-in-out infinite;
+}
+
+.bride-name {
+  animation-delay: 0.6s;
+}
+
+@keyframes goldSheen {
+  0%, 35% { background-position: 100% 0; }
+  70%, 100% { background-position: 0% 0; }
+}
+
+/* Noms de l'enveloppe : même reflet */
+.envelope-names {
+  background: linear-gradient(100deg, currentColor 0%, currentColor 40%, #F7E4A6 50%, currentColor 60%, currentColor 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  animation: goldSheen 5s ease-in-out infinite;
+}
+
+/* Médaillon : anneau doré qui tourne + halo qui respire */
+.couple-medallion-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 162, 39, 0.9) 60deg, transparent 130deg, transparent 200deg, rgba(247, 228, 166, 0.9) 260deg, transparent 330deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 2px));
+  animation: ringSpin 9s linear infinite;
+  pointer-events: none;
+}
+
+.couple-medallion-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.35);
+  animation: haloBreath 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.medallion-ring-outer {
+  animation: ringSpin 40s linear infinite reverse;
+}
+
+@keyframes ringSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes haloBreath {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.0), 0 0 24px 2px rgba(201, 162, 39, 0.18); }
+  50% { box-shadow: 0 0 0 10px rgba(201, 162, 39, 0.0), 0 0 40px 8px rgba(201, 162, 39, 0.32); }
+}
+
+.couple-medallion-wrapper.is-revealed .medallion-ring-inner {
+  animation: medallionFloat 6s ease-in-out 1s infinite;
+}
+
+@keyframes medallionFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Apparitions plus cinématiques : flou + léger zoom */
+.reveal-item {
+  filter: blur(6px);
+  transition: opacity 0.9s cubic-bezier(0.2, 0.9, 0.3, 1), transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1), filter 0.9s ease;
+}
+
+.reveal-item.is-revealed {
+  filter: blur(0);
+}
+
+/* Photos de la galerie : dévoilement en rideau */
+.gallery-card.reveal-item {
+  transform: translateY(20px) scale(0.96);
+}
+
+.gallery-card.reveal-item.is-revealed {
+  transform: none;
+  animation: curtainReveal 1.1s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+
+@keyframes curtainReveal {
+  from { clip-path: inset(100% 0 0 0 round 8px); }
+  to { clip-path: inset(0 0 0 0 round 8px); }
+}
+
+/* Cartes du programme : glissent depuis le côté */
+.section-program {
+  overflow-x: clip;
+}
+
+.program-card.reveal-item {
+  transform: translateX(-30px);
+}
+
+.program-card.reveal-item:nth-child(even) {
+  transform: translateX(30px);
+}
+
+.program-card.reveal-item.is-revealed {
+  transform: none;
+}
+
+/* Ornement des titres : petite rotation à l'apparition */
+.section-title-wrapper .section-title-ornament {
+  display: inline-block;
+  transition: transform 1.2s cubic-bezier(0.2, 0.9, 0.3, 1) 0.3s, opacity 1s ease 0.3s;
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+}
+
+.section-title-wrapper.is-revealed .section-title-ornament {
+  transform: none;
+  opacity: 1;
+}
+
+/* Effet 3D au survol / toucher des cartes */
+.tilt-card.is-tilting {
+  transition: transform 0.25s ease-out, box-shadow 0.4s ease, opacity 0.9s ease, filter 0.9s ease;
+  box-shadow: var(--shadow-deep);
+}
+
+/* Reflet lumineux sur les boutons */
+.btn-open-invitation, .btn-calendar, .btn-maps, .btn-rsvp-whatsapp, .btn-rsvp-call, .btn-afterparty-maps {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-open-invitation::after, .btn-calendar::after, .btn-maps::after, .btn-rsvp-whatsapp::after, .btn-rsvp-call::after, .btn-afterparty-maps::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  animation: btnShine 4.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.btn-calendar::after { animation-delay: 0.8s; }
+.btn-maps::after { animation-delay: 1.6s; }
+.btn-rsvp-whatsapp::after { animation-delay: 2.2s; }
+
+@keyframes btnShine {
+  0%, 60% { left: -60%; }
+  85%, 100% { left: 130%; }
+}
+
+/* Bouton « Ouvrir notre invitation » : pulsation douce */
+.btn-open-invitation {
+  animation: invitePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes invitePulse {
+  0%, 100% { box-shadow: 0 8px 25px rgba(201, 162, 39, 0.28), 0 0 0 0 rgba(201, 162, 39, 0.4); }
+  50% { box-shadow: 0 8px 25px rgba(201, 162, 39, 0.28), 0 0 0 12px rgba(201, 162, 39, 0); }
+}
+
+/* Compte à rebours : chiffre qui bascule à chaque changement */
+.countdown-value.tick {
+  animation: digitFlip 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes digitFlip {
+  0% { transform: translateY(-40%) rotateX(70deg); opacity: 0; color: var(--color-gold-base); }
+  100% { transform: none; opacity: 1; }
+}
+
+/* Éclat de confettis dorés à l'ouverture de l'enveloppe */
+.gold-burst {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100001;
+  overflow: hidden;
+}
+
+.gold-burst span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--s, 8px);
+  height: calc(var(--s, 8px) * 0.45);
+  background: var(--c, #C9A227);
+  border-radius: 2px;
+  opacity: 0;
+  animation: burstFly var(--d, 1.6s) cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes burstFly {
+  0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--r)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-dust-canvas, .gold-burst, .scroll-progress { display: none !important; }
+  .groom-name, .bride-name, .envelope-names {
+    animation: none !important;
+    background-position: 50% 0 !important;
+  }
+  .couple-medallion-wrapper::before, .couple-medallion-wrapper::after,
+  .btn-open-invitation::after, .btn-calendar::after, .btn-maps::after,
+  .btn-rsvp-whatsapp::after, .btn-rsvp-call::after, .btn-afterparty-maps::after {
+    animation: none !important;
+    display: none;
+  }
+  .reveal-item, .gallery-card.reveal-item, .program-card.reveal-item {
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .section-title-wrapper .section-title-ornament {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
