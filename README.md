@@ -14,7 +14,6 @@ Site web d'invitation de mariage musulman, élégant, animé et pensé **mobile-
   - Compte à rebours dynamique jusqu'au 20 décembre 2026 à 09h00 (heure de Bamako).
   - Générateur d'événement calendrier standard (.ics) pour Apple Calendar, Google Calendar et Outlook.
   - Itinéraire direct vers Google Maps (`https://maps.app.goo.gl/E4fRV92Nnu2j5933A`).
-  - Confirmation de présence (RSVP) par WhatsApp avec message pré-rempli et bouton d'appel direct (+223 91 06 38 83).
   - Galerie photos avec modale plein écran (lightbox accessible).
   - Balises Open Graph optimisées pour un aperçu avec photo et description sur WhatsApp.
 
@@ -61,13 +60,7 @@ const CONFIG = {
   location: {
     mapsUrl: "https://maps.app.goo.gl/E4fRV92Nnu2j5933A"
   },
-  whatsapp: {
-    phoneNumber: "+22391063883",
-    displayNumber: "+223 91 06 38 83",
-    message: "Bonjour, je confirme ma présence au mariage d'Abdoul Aziz & Kadidiata."
-  },
   hashtag: "#AzizEtKadidiata2026", // Laissez vide "" pour masquer
-  rsvpDeadline: "10 décembre 2026", // Laissez vide "" pour masquer
   ...
 };
 ```
