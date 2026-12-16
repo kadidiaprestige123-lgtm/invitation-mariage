@@ -26,9 +26,9 @@ const CONFIG = {
 
   // Date et heure de l'événement
   // Note : Bamako est sur le fuseau horaire UTC/GMT (Z)
-  eventDateISO: "2026-12-20T09:00:00Z",
+  eventDateISO: "2026-12-20T08:00:00Z",
   eventDateFormatted: "Dimanche 20 Décembre 2026",
-  eventTimeFormatted: "à 09h00",
+  eventTimeFormatted: "à partir de 08h00",
   eventCity: "Lafiabougou, Bamako, Mali",
 
   // Verset coranique
@@ -71,18 +71,16 @@ const CONFIG = {
     message: "Bonjour, je confirme ma présence au mariage d'Abdoul Aziz & Kadidiata."
   },
   // Date limite pour répondre (Optionnel : laissez vide "" pour masquer)
-  rsvpDeadline: "10 décembre 2026",
+  rsvpDeadline: "",
 
   // Hashtag du mariage (Optionnel : laissez vide "" pour masquer)
   hashtag: "#AzizEtKadidiata2026",
 
   // Dress code et palette de couleurs suggérées
   dressCode: {
-    instruction: "Pour célébrer ce moment en harmonie, nous vous invitons à vous parer de vos plus beaux habits traditionnels ou de soirée dans ces teintes :",
+    instruction: "Dress code : All Black. Nous vous invitons à venir entièrement vêtus de noir.",
     colors: [
-      { name: "Or Royal", hex: "#C9A227" },
-      { name: "Vert Sauge", hex: "#8A9A86" },
-      { name: "Blanc Cassé", hex: "#F7F3EB" }
+      { name: "All Black", hex: "#000000" }
     ]
   },
 
@@ -90,19 +88,24 @@ const CONFIG = {
   // Laissez le tableau vide [] pour masquer la section Programme
   program: [
     {
-      time: "09h00",
-      title: "Célébration Religieuse",
-      description: "Fatiha & Bénédictions de l'union dans la pure tradition et le recueillement."
+      time: "08h00 – 10h00",
+      title: "Photos en famille",
+      description: "Séance de photos souvenirs avec les familles et les proches."
     },
     {
-      time: "13h30",
-      title: "Déjeuner & Réception Familiale",
-      description: "Partage d'un repas convivial et chaleureux en compagnie de nos proches."
+      time: "10h00 – 12h00",
+      title: "Salutations chez les mariés",
+      description: "Accueil des invités et salutations dans les familles des mariés."
     },
     {
-      time: "16h30",
-      title: "Félicitations & Réjouissances",
-      description: "Moments de festivités, prises de photos souvenirs et échanges de vœux."
+      time: "13h00 – 14h00",
+      title: "Déjeuner",
+      description: "Partage d'un repas convivial en compagnie de nos proches."
+    },
+    {
+      time: "16h00",
+      title: "Fouroussiri à la mosquée",
+      description: "Célébration du mariage religieux à la mosquée."
     }
   ],
 
@@ -129,12 +132,18 @@ const CONFIG = {
   // Photos de la galerie
   // Remplaçables facilement par vos propres photos dans le dossier /photos
   gallery: [
-    { src: "photos/couple.jpg", caption: "Abdoul Aziz & Kadidiata" },
-    { src: "photos/photo-2.jpg", caption: "Regards partagés" },
-    { src: "photos/photo-3.jpg", caption: "Complicité et tendresse" },
-    { src: "photos/photo-4.jpg", caption: "Vers un avenir commun" },
-    { src: "photos/photo-5.jpg", caption: "Un pas de plus ensemble" },
-    { src: "photos/photo-6.jpg", caption: "Amour et sérénité" }
+    { src: "photos/mariage-blanc.jpg", caption: "Abdoul Aziz & Kadidiata, unis en blanc" },
+    { src: "photos/tendresse.jpg", caption: "Complicité et tendresse" },
+    { src: "photos/tradition-couple.jpg", caption: "Fiers de nos traditions" },
+    { src: "photos/elegance.jpg", caption: "L'élégance du grand jour" },
+    { src: "photos/regards.jpg", caption: "Regards partagés" },
+    { src: "photos/alliance.jpg", caption: "L'alliance, promesse d'une vie" },
+    { src: "photos/couple-studio.jpg", caption: "Vers un avenir commun" },
+    { src: "photos/mariee-blanc.jpg", caption: "Kadidiata, radieuse" },
+    { src: "photos/mariee-tradition.jpg", caption: "La beauté de nos racines" },
+    { src: "photos/mariee-panier.jpg", caption: "Joie et fierté" },
+    { src: "photos/marie-blanc.jpg", caption: "Abdoul Aziz, serein" },
+    { src: "photos/marie-tradition.jpg", caption: "Abdoul Aziz en tenue traditionnelle" }
   ]
 };
 
@@ -337,7 +346,7 @@ function initCalendarGenerator() {
   if (!calendarBtn) return;
 
   calendarBtn.addEventListener("click", () => {
-    // Événement du 20/12/2026 de 09h00 à 19h00 UTC
+    // Événement du 20/12/2026 de 08h00 à 18h00 (heure de Bamako = UTC)
     const icsEvent = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -346,12 +355,12 @@ function initCalendarGenerator() {
       "METHOD:PUBLISH",
       "BEGIN:VEVENT",
       "UID:mariage-aziz-kadidiata-20261220@bamako",
-      "DTSTAMP:20261220T000000Z",
-      "DTSTART:20261220T090000Z",
-      "DTEND:20261220T190000Z",
+      "DTSTAMP:20261216T000000Z",
+      "DTSTART:20261220T080000Z",
+      "DTEND:20261220T180000Z",
       `SUMMARY:Mariage de ${CONFIG.groom.name} & ${CONFIG.bride.name}`,
-      `DESCRIPTION:Célébration du mariage de ${CONFIG.groom.fullName} & ${CONFIG.bride.fullName}. ${CONFIG.closingFormula}`,
-      `LOCATION:${CONFIG.location.title}, ${CONFIG.eventCity}`,
+      `DESCRIPTION:Mariage de ${CONFIG.groom.fullName} & ${CONFIG.bride.fullName}. Photos en famille 8h-10h, salutations 10h-12h, déjeuner 13h-14h, Fouroussiri à la mosquée 16h. Dress code : All Black.`,
+      `LOCATION:${CONFIG.eventCity}`,
       "STATUS:CONFIRMED",
       "END:VEVENT",
       "END:VCALENDAR"
@@ -495,7 +504,7 @@ function initProgramList() {
     card.className = "program-card reveal-item";
 
     card.innerHTML = `
-      <div class="program-time-badge">${item.time}</div>
+      ${item.time ? `<div class="program-time-badge">${item.time}</div>` : ""}
       <div class="program-details">
         <h3 class="program-event-title">${item.title}</h3>
         <p class="program-event-desc">${item.description}</p>
